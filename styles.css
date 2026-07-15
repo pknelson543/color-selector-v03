@@ -1,0 +1,193 @@
+/* IBM Carbon Design System Color Selector Styles */
+
+:root {
+    --cds-ui-background: #ffffff;
+    --cds-ui-01: #f4f4f4;
+    --cds-ui-02: #ffffff;
+    --cds-text-01: #161616;
+    --cds-text-02: #525252;
+    --cds-interactive-01: #0f62fe;
+    --cds-spacing-05: 1rem;
+    --cds-spacing-06: 1.5rem;
+    --cds-spacing-07: 2rem;
+}
+
+body {
+    font-family: 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--cds-ui-background);
+    color: var(--cds-text-01);
+    margin: 0;
+    padding: var(--cds-spacing-07) 0;
+}
+
+.color-selector-container {
+    background-color: var(--cds-ui-02);
+    padding: var(--cds-spacing-06);
+    border: 1px solid #e0e0e0;
+    max-width: fit-content;
+    margin: 0 auto;
+}
+
+.color-selector-container h2 {
+    margin-bottom: var(--cds-spacing-06);
+    color: var(--cds-text-01);
+}
+
+.color-selector {
+    display: flex;
+    flex-direction: column;
+    gap: var(--cds-spacing-06);
+}
+
+/* Selected Color Display */
+.selected-color-display {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: var(--cds-ui-01);
+    border: 1px solid #e0e0e0;
+}
+
+.color-preview {
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+    background-color: #0f62fe;
+    border: 1px solid #e0e0e0;
+    flex-shrink: 0;
+    transition: background-color 0.2s ease;
+}
+
+.color-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.color-name {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cds-text-01);
+}
+
+.color-hex {
+    font-size: 0.75rem;
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--cds-text-02);
+    text-transform: uppercase;
+}
+
+/* Color Palette */
+.color-palette {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.color-family {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.color-family-label {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--cds-text-02);
+    text-transform: uppercase;
+    letter-spacing: 0.32px;
+    min-width: 100px;
+}
+
+.color-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.color-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.15s ease;
+    position: relative;
+}
+
+.color-swatch:hover {
+    transform: scale(1.1);
+    border-color: var(--cds-interactive-01);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.color-swatch.selected {
+    border-color: var(--cds-interactive-01);
+    box-shadow: 0 0 0 2px var(--cds-ui-02), 0 0 0 4px var(--cds-interactive-01);
+}
+
+.color-swatch:focus {
+    outline: 2px solid var(--cds-interactive-01);
+    outline-offset: 2px;
+}
+
+/* Notification */
+.notification {
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    background-color: #24a148;
+    color: #ffffff;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    animation: slideIn 0.3s ease;
+}
+
+.notification.show {
+    display: flex;
+}
+
+.notification svg {
+    flex-shrink: 0;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 672px) {
+    .color-selector-container {
+        padding: var(--cds-spacing-05);
+    }
+    
+    .color-swatch {
+        width: 32px;
+        height: 32px;
+    }
+    
+    .color-row {
+        gap: 0.375rem;
+    }
+    
+    .selected-color-display {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .color-family-label {
+        font-size: 0.6875rem;
+    }
+}
+
+/* Made with Bob */

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IBM Carbon Color Selector</title>
+    
+    <!-- IBM Plex Sans Font -->
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+    
+    <!-- Carbon Design System CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/carbon-components@10.58.0/css/carbon-components.min.css">
+    
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="bx--grid">
+        <div class="bx--row">
+            <div class="bx--col-lg-8 bx--offset-lg-4">
+                <div class="color-selector-container">
+                    <h2 class="bx--type-productive-heading-03">IBM Color Selector</h2>
+                    
+                    <div class="color-selector">
+                        <!-- Selected Color Display -->
+                        <div class="selected-color-display">
+                            <div class="color-preview" id="colorPreview"></div>
+                            <div class="color-info">
+                                <span class="color-name" id="colorName">Blue 60</span>
+                                <span class="color-hex" id="colorHex">#0f62fe</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Color Palette Grid -->
+                        <div class="color-palette" id="colorPalette">
+                            <!-- Color families will be dynamically generated -->
+                        </div>
+                        
+                        <!-- Notification -->
+                        <div class="notification" id="notification">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                <path d="M8 1C4.1 1 1 4.1 1 8s3.1 7 7 7 7-3.1 7-7-3.1-7-7-7zm0 13c-3.3 0-6-2.7-6-6s2.7-6 6-6 6 2.7 6 6-2.7 6-6 6z"/>
+                                <path d="M7.3 10.3L4.6 7.6l.7-.7 2 2 3.7-3.7.7.7z"/>
+                            </svg>
+                            <span>Color copied to clipboard!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
